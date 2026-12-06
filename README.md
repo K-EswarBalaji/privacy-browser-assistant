@@ -6,12 +6,19 @@ before the model sees the page.
 The model sees placeholders such as `{EMAIL_1}` and suggests one action at a time. The extension checks each action,
 puts the real value in locally, and asks you before anything is submitted.
 
-| Masking | Planted private values that reached the server |
+<p align="center"><img src="docs/side-panel.png" width="620" alt="Two views of the side panel. Left: steps such as 'Type your name into Full name', above the masked screenshot the server receives. Right: the assistant asking which position to choose."></p>
+<p align="center"><em>Left: a run in progress, with the masked screenshot the server receives. Right: it asks instead of guessing.</em></p>
+
+**Does the masking work?** Six made-up private values were put in a test form and profile: a name, two emails, two phone
+numbers and a password. This is how many reached the server:
+
+| Masking | Values that reached the server |
 |---|---|
 | On | **0 of 6** |
 | Off | **6 of 6** |
 
-*(Made-up data, one run in each mode with the mock planner, searching the text of every request. See [Results](#results).)*
+This is one run in each mode without an AI model, checking the text that was sent. See [Results](#results) for runs with
+the model.
 
 > **Status:** a working prototype, tested on three local test sites with made-up data. It has not been tested on real
 > job sites.
@@ -22,13 +29,19 @@ puts the real value in locally, and asks you before anything is submitted.
 
 ## How it works
 
+```mermaid
+flowchart LR
+    subgraph P["Sees your real details"]
+        A["Web page"] <--> B["Chrome extension"]
+    end
+    subgraph M["Sees masked data only"]
+        C["Server (FastAPI)"] <--> D["AI model (Ollama)"]
+    end
+    B -- "masked page" --> C
+    C -- "one suggested action" --> B
 ```
- Web page  <-->  Chrome extension   ||   FastAPI server  <-->  Ollama (vision-language model)
-                 scan, mask,        ||   logs what it          on this laptop or a
-                 check, fill        ||   receives              free Kaggle GPU
-                                    ||
-              sees real values      ||   sees masked data only
-```
+
+The server runs on your computer. The AI model runs there too, or on a free Kaggle GPU.
 
 At each step the extension:
 
@@ -42,14 +55,30 @@ At each step the extension:
 
 ## Quick start
 
-You need Windows, Chrome 116 or later, and Python 3.
+You need Windows, Chrome 116 or later, [Python 3](https://www.python.org/downloads/) (tick **Add Python to PATH** when
+installing it) and [Git](https://git-scm.com/downloads).
 
-### 1. Start the server
+### 1. Download the project
 
-**Option A: try it without an AI model.** Good for a first look:
+Open PowerShell and run:
 
-```bat
-start.bat mock
+```powershell
+git clone https://github.com/K-EswarBalaji/privacy-browser-assistant.git
+cd privacy-browser-assistant
+```
+
+No Git? Click **Code > Download ZIP** at the top of this page, unzip it, and open PowerShell in that folder.
+
+### 2. Start the server
+
+Choose one option. The first start takes a minute or so to set up. Two windows open; keep both open while you use the
+assistant.
+
+**Option A: no AI model (quickest).** This "mock planner" follows simple rules instead, so use it only with the main test
+site:
+
+```powershell
+.\start.bat mock
 ```
 
 **Option B: free Kaggle GPU (recommended).** The model runs in the cloud and sees only masked data.
@@ -58,35 +87,35 @@ start.bat mock
 2. Choose **Create > New Notebook > File > Import Notebook** and pick `cloud/kaggle_ollama.ipynb`.
 3. Set **Accelerator** to **GPU T4 x2** and **Internet** to **On**, then click **Run All**.
 4. After a few minutes, cell 6 prints a `https://….trycloudflare.com` address. It changes every time.
-5. Run `start-cloud.bat` and paste the address.
+5. Double-click `start-cloud.bat` and paste the address.
 
 Keep the notebook open while you work, and stop it afterwards to save your GPU hours. The tunnel has no login, so don't
 share the address.
 
 **Option C: this computer only.** Install [Ollama](https://ollama.com/download), then:
 
-```bat
+```powershell
 ollama pull qwen2.5vl:3b
-start.bat
+.\start.bat
 ```
 
 Without a GPU this is slow: a step with a screenshot can take 90 to 175 seconds.
 
-### 2. Load the extension
+### 3. Load the extension
 
 1. Open `chrome://extensions` and turn on **Developer mode**.
 2. Click **Load unpacked** and choose the `extension` folder.
 
 After changing the code, click the reload icon on the extension's card.
 
-### 3. Run it
+### 4. Run it
 
 1. Open a test site: [main](http://127.0.0.1:5500), [realistic](http://127.0.0.1:5500/real/) or
    [hard](http://127.0.0.1:5500/hard/).
-2. Click the extension icon and choose a passphrase. Your profile starts with made-up details.
+2. Click the extension icon to open the side panel, and choose a passphrase. Your profile starts with made-up details.
 3. In **Profile > Documents**, add files from `test-site/assets`: `demo-resume.pdf` as "Resume" and
    `demo-10th-marks.pdf` as "10th Mark list".
-4. Press **Start**. Keep the form's tab in front.
+4. In the **Assistant** tab, press **Start**. Keep the form's tab in front, and answer or approve when asked.
 
 ## Using it
 
@@ -148,6 +177,8 @@ server\.venv\Scripts\python eval\leakage.py
 
 ## Tests
 
+Run these in the project folder, after starting the server once (that sets up Python):
+
 ```powershell
 node --test extension/tests/core.test.js                            # 25 tests (needs Node.js)
 server\.venv\Scripts\python -m unittest discover -s server/tests    # 12 tests
@@ -184,6 +215,7 @@ server/                FastAPI server
   app.py                 receives and logs requests
   planner.py             prompts the model and corrects its mistakes
   grounding.py           stops invented answers
+docs/                  picture for this README
 test-site/             three test sites with made-up data
 eval/leakage.py        counts leaks in the server log
 cloud/                 Kaggle notebook
