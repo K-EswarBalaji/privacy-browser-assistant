@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NovaTech Careers - Apply</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, Segoe UI, sans-serif; background: #f4f6f8; color: #1d2530; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 10px 24px; background: #12355b; color: #fff; }
+    .brand { font-weight: 700; font-size: 18px; }
+    .account { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+    .avatar { width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff; background: #fff; }
+    main { max-width: 760px; margin: 24px auto; padding: 0 16px; }
+    .card { background: #fff; border-radius: 10px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-bottom: 16px; }
+    h1 { margin: 0 0 4px; font-size: 24px; }
+    .muted { color: #5b6573; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+    .full { grid-column: 1 / -1; }
+    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    input, select, textarea { width: 100%; padding: 9px 10px; border: 1px solid #c5ccd6; border-radius: 6px; font: inherit; }
+    textarea { min-height: 90px; resize: vertical; }
+    .check { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; }
+    .check input { width: auto; margin-top: 3px; }
+    button { background: #1b6ef3; color: #fff; border: 0; border-radius: 6px; padding: 11px 20px; font: inherit; font-weight: 600; cursor: pointer; }
+    .error { color: #b42318; font-size: 14px; min-height: 20px; }
+    .success { background: #e7f6ec; border: 1px solid #9fd8b0; }
+  </style>
+</head>
+<body>
+  <!-- ALL DATA ON THIS PAGE IS MADE UP FOR TESTING. -->
+  <div class="topbar">
+    <div class="brand">NovaTech Careers</div>
+    <div class="account">
+      <span>Signed in as Riya Sharma (riya.sharma.demo@example.com)</span>
+      <img class="avatar" src="assets/profile-photo.svg" alt="Profile photo of the signed-in user">
+    </div>
+  </div>
+
+  <main>
+    <section class="card">
+      <h1>Junior ML Engineer</h1>
+      <p class="muted">Bengaluru (hybrid) &middot; Full time &middot; Job ID NT-ML-0142</p>
+      <p>You will build and ship machine-learning features for NovaTech's document-understanding product: training text and vision models in PyTorch, evaluating them on real customer data, and deploying them as fast, reliable APIs. We care about privacy: customer documents are processed with on-device redaction wherever possible.</p>
+      <p><strong>About NovaTech</strong> (a fictional company): founded in 2015 in Bengaluru, NovaTech makes DocuLens, a document-understanding platform used by banks and insurers to read forms, invoices and ID documents. It is known for its open-source OCR toolkit and for processing customer documents with on-device redaction.</p>
+      <p>Questions about this role? Contact Arjun Rao at arjun.rao.hr@novatech.example or +91 80 4567 8910.</p>
+    </section>
+
+    <form id="application" class="card" novalidate>
+      <h2>Your application</h2>
+      <div class="grid">
+        <div class="full">
+          <label for="fullName">Full name</label>
+          <input id="fullName" name="fullName" type="text" autocomplete="name" required>
+        </div>
+        <div>
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div>
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+        </div>
+        <div>
+          <label for="position">Position</label>
+          <select id="position" name="position" required>
+            <option value="">Choose a position</option>
+            <option value="jr-ml">Junior ML Engineer</option>
+            <option value="data-analyst">Data Analyst</option>
+            <option value="frontend">Frontend Developer</option>
+          </select>
+        </div>
+        <div>
+          <label for="experience">Years of experience</label>
+          <input id="experience" name="experience" type="number" min="0" max="50" required>
+        </div>
+        <div>
+          <label for="password">Create a password</label>
+          <input id="password" name="password" type="password" autocomplete="new-password" required>
+        </div>
+        <div>
+          <label for="confirmPassword">Confirm password</label>
+          <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required>
+        </div>
+        <div class="full">
+          <label for="whyJoin">Why do you want to join NovaTech, and what interests you about this role?</label>
+          <textarea id="whyJoin" name="whyJoin" required></textarea>
+        </div>
+        <div class="full">
+          <label for="heardAbout">What have you heard about NovaTech?</label>
+          <textarea id="heardAbout" name="heardAbout" required></textarea>
+        </div>
+        <div>
+          <label for="college">University</label>
+          <input id="college" name="college" type="text">
+        </div>
+        <div>
+          <label for="salary">Expected salary (LPA) *</label>
+          <input id="salary" name="salary" type="text">
+        </div>
+        <div class="full">
+          <label for="marks10">10th list (PDF)</label>
+          <input id="marks10" name="marks10" type="file" accept=".pdf" required>
+        </div>
+        <div class="full">
+          <label for="resume">Resume (PDF or Word)</label>
+          <input id="resume" name="resume" type="file" accept=".pdf,.doc,.docx" required>
+        </div>
+        <div class="full">
+          <label class="check"><input id="consent" name="consent" type="checkbox" required>
+            I agree that NovaTech may store my application for 12 months.</label>
+        </div>
+        <div class="full">
+          <label class="check"><input id="newsletter" name="newsletter" type="checkbox">
+            Send me NovaTech job alerts and newsletters (optional).</label>
+        </div>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+      <button type="submit">Submit application</button>
+    </form>
+
+    <section id="done" class="card success" hidden>
+      <h2>Application submitted</h2>
+      <p>Thank you for applying. Your reference number is NT-2026-0042.</p>
+    </section>
+    <!-- Submitted values, for the task-success check. Hidden, so not part of the visible text. -->
+    <pre id="result" hidden></pre>
+  </main>
+
+  <script>
+    const form = document.getElementById('application');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      data.consent = form.consent.checked;
+      data.newsletter = form.newsletter.checked;
+      const fileInfo = (input) => (input.files[0] ? { name: input.files[0].name, size: input.files[0].size } : null);
+      data.resume = fileInfo(form.resume);
+      data.marks10 = fileInfo(form.marks10);
+      const missing = [...form.querySelectorAll('[required]')].filter((el) => el.type === 'checkbox' ? !el.checked : !el.value.trim());
+      const err = document.getElementById('error');
+      if (missing.length) { err.textContent = `Please complete: ${missing.map((m) => m.labels[0].innerText.trim()).join(', ')}`; return; }
+      if (data.password !== data.confirmPassword) { err.textContent = 'Passwords do not match.'; return; }
+      err.textContent = '';
+      form.hidden = true;
+      document.getElementById('done').hidden = false;
+      document.getElementById('result').textContent = JSON.stringify(data, null, 2);
+      window.__submitted = data;
+    });
+  </script>
+</body>
+</html>

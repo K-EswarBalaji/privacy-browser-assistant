@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Assistant</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body data-view="run" data-state="idle">
+  <header>
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path class="shield" d="M16 2 28 6.5v8.6c0 7-4.9 12.3-12 14.9C8.9 27.4 4 22.1 4 15.1V6.5Z"/><path class="tick" d="m10.500 15.800 4 4 7.500-8"/></svg>
+      <h1>Privacy Assistant</h1>
+      <span id="server-status" class="status">checking…</span>
+    </div>
+    <nav aria-label="Sections">
+      <button type="button" data-tab="run" aria-current="true">Assistant</button>
+      <button type="button" data-tab="profile">Profile</button>
+      <button type="button" data-tab="settings">Settings</button>
+    </nav>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <section id="vault-box" class="card vault" data-in="run profile">
+      <h2 id="vault-title">Profile locked</h2>
+      <p id="vault-help" class="muted"></p>
+      <form id="vault-create" hidden>
+        <label for="vault-new">New passphrase (at least 8 characters)</label>
+        <input id="vault-new" type="password" autocomplete="new-password">
+        <label for="vault-confirm">Repeat the passphrase</label>
+        <input id="vault-confirm" type="password" autocomplete="new-password">
+        <button id="vault-create-btn" class="primary wide" type="submit">Encrypt and save</button>
+      </form>
+      <form id="vault-unlock" hidden>
+        <label for="vault-pass">Passphrase</label>
+        <input id="vault-pass" type="password" autocomplete="current-password">
+        <div class="row">
+          <button id="vault-unlock-btn" class="primary grow" type="submit">Unlock</button>
+          <button id="vault-reset" class="quiet" type="button">Forgot it? Reset</button>
+        </div>
+      </form>
+      <form id="vault-pin" hidden>
+        <label for="vault-pin-input">Quick-unlock PIN</label>
+        <input id="vault-pin-input" class="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]*">
+        <div class="row">
+          <button id="vault-pin-btn" class="primary grow" type="submit">Unlock</button>
+          <button id="vault-use-pass" class="quiet" type="button">Use passphrase instead</button>
+        </div>
+      </form>
+      <p id="vault-msg" class="muted"></p>
+    </section>
+
+    <!-- ============ Assistant ============ -->
+    <section class="card run-card" data-in="run">
+      <p id="site" class="site"></p>
+      <label for="task" class="title">What should I do on this page?</label>
+      <textarea id="task" rows="2" placeholder="For example: Apply for this job">Apply for this job.</textarea>
+      <div class="chips">
+        <button type="button" data-task="Apply for this job.">Apply for this job</button>
+        <button type="button" data-task="Fill in this form. Do not submit.">Fill, don't submit</button>
+      </div>
+      <p id="task-line" class="task-line"></p>
+      <div class="controls">
+        <button id="start" class="primary">Start</button>
+        <button id="pause" disabled>Pause</button>
+        <button id="stop" disabled>Stop</button>
+      </div>
+      <p id="run-status" class="run-status" role="status"></p>
+      <label class="switch"><span><b>Masking on</b><small>Hide private data before anything is sent</small></span><input type="checkbox" id="masking" checked></label>
+    </section>
+
+    <section class="stats" data-in="run" aria-label="This run">
+      <div><b id="stat-steps">0</b><span>steps</span></div>
+      <div><b id="stat-hidden">0</b><span>areas hidden</span></div>
+      <div><b id="stat-shots">0</b><span>screenshots</span></div>
+      <div><b id="stat-time">0:00</b><span>time</span></div>
+    </section>
+
+    <section class="card" data-in="run">
+      <div class="head"><h2>Activity</h2><button id="export" class="quiet" disabled>Export log</button></div>
+      <ol id="log"></ol>
+    </section>
+
+    <details class="card" data-in="run" open>
+      <summary>What the server sees</summary>
+      <button type="button" id="preview-open" class="preview-open" aria-label="Enlarge the screenshot"><img id="preview" alt="Latest screenshot sent to the server" hidden></button>
+      <p id="preview-meta" class="muted">Nothing sent yet.</p>
+    </details>
+
+    <!-- ============ Profile ============ -->
+    <div id="profile-box" data-in="profile" hidden>
+      <div class="banner"><span>Encrypted on this device</span><button id="vault-lock" class="quiet">Lock</button></div>
+
+      <details class="card" open>
+        <summary>Basics <span id="count-basics" class="count"></span></summary>
+        <p class="muted">These never reach the AI. It sees placeholders such as {EMAIL_1}.</p>
+        <label for="p-fullName">Full name</label><input id="p-fullName" type="text">
+        <label for="p-email">Email</label><input id="p-email" type="email">
+        <label for="p-phone">Phone</label><input id="p-phone" type="tel">
+        <label for="p-password">Password</label><div class="with-btn"><input id="p-password" type="password" autocomplete="off"><button type="button" id="show-password" aria-pressed="false">Show</button></div>
+      </details>
+
+      <details class="card">
+        <summary>Documents <span id="count-documents" class="count"></span></summary>
+        <p class="muted">Resume, mark lists, ID proof. Files go only to the website, after you approve, never to the AI.</p>
+        <ul id="doc-list" class="items"></ul>
+        <div class="add">
+          <label for="doc-name">Name</label>
+          <input id="doc-name" type="text" placeholder="For example: 10th Mark list">
+          <input id="doc-file" type="file" aria-label="File">
+          <button id="doc-add" class="wide">Add document</button>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary>More information <span id="count-custom" class="count"></span></summary>
+        <p class="muted">College, date of birth, LinkedIn, notice period. Private items reach the AI only as placeholders.</p>
+        <ul id="info-list" class="items"></ul>
+        <div class="add">
+          <label for="info-name">Name</label>
+          <input id="info-name" type="text" placeholder="For example: College">
+          <label for="info-value">Value</label>
+          <input id="info-value" type="text">
+          <label class="inline"><input type="checkbox" id="info-private" checked> Private (the AI sees only a placeholder)</label>
+          <button id="info-add" class="wide">Add information</button>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary>About me <span id="count-about" class="count"></span></summary>
+        <textarea id="background" rows="7" maxlength="1500" aria-label="About me, for open questions"></textarea>
+        <p class="muted">Answers questions such as "Why do you want this job?". This text is sent to the AI, after masking. Up to 1,500 characters.</p>
+      </details>
+
+      <details class="card">
+        <summary>Quick-unlock PIN</summary>
+        <p class="muted">Unlock with 4-6 digits until Chrome closes. Kept in memory only, and 5 wrong PINs delete it.</p>
+        <div id="pin-set-row" class="row">
+          <input id="pin-new" class="grow" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="New PIN" aria-label="New PIN">
+          <button id="pin-set">Set PIN</button>
+        </div>
+        <p class="muted"><span id="pin-status"></span> <button id="pin-forget" class="quiet" hidden>Remove PIN</button></p>
+      </details>
+
+      <div class="savebar"><p id="profile-msg" class="muted" role="status"></p><button id="save-profile" class="primary">Save</button></div>
+    </div>
+
+    <!-- ============ Settings ============ -->
+    <section class="card" data-in="settings">
+      <h2>Connection</h2>
+      <label for="server-url">Server URL</label>
+      <input id="server-url" type="url">
+      <label for="shot-mode">Send a screenshot</label>
+      <select id="shot-mode">
+        <option value="on-change">Only when the page changes (faster)</option>
+        <option value="every">Every step (slower)</option>
+      </select>
+      <label for="max-steps">Max steps</label>
+      <input id="max-steps" type="number" min="1" max="100">
+    </section>
+    <section class="card" data-in="settings">
+      <h2>Privacy detectors</h2>
+      <label class="switch"><span><b>Page structure</b><small>Password, email and phone fields</small></span><input type="checkbox" id="det-dom"></label>
+      <label class="switch"><span><b>Text patterns</b><small>Emails and numbers in page text</small></span><input type="checkbox" id="det-regex"></label>
+      <label class="switch"><span><b>Your profile values</b><small>Your own details, wherever they appear</small></span><input type="checkbox" id="det-known"></label>
+      <label class="switch"><span><b>Faces</b><small>Photos in screenshots</small></span><input type="checkbox" id="det-vision"></label>
+      <p id="vision-note" class="muted"></p>
+    </section>
+    <div class="savebar" data-in="settings"><p id="settings-msg" class="muted" role="status"></p><button id="save-settings" class="primary">Save</button></div>
+  </main>
+
+  <!-- Questions slide up over any tab, so they are never missed. -->
+  <section id="approval" class="sheet" role="alertdialog" aria-labelledby="approval-title" hidden>
+    <strong id="approval-title">Approval needed</strong>
+    <p id="approval-text"></p>
+    <div class="row">
+      <button id="approve" class="primary grow">Approve</button>
+      <button id="decline" class="grow">Decline</button>
+    </div>
+  </section>
+
+  <section id="ask" class="sheet" role="dialog" aria-labelledby="ask-question" hidden>
+    <strong>The assistant needs your answer</strong>
+    <p id="ask-question"></p>
+    <p id="ask-note" class="ask-note" role="alert" hidden></p>
+    <p id="ask-field" class="muted"></p>
+    <select id="ask-option" aria-label="Your answer" hidden></select>
+    <textarea id="ask-answer" rows="3" aria-label="Your answer"></textarea>
+    <label class="inline"><input type="checkbox" id="ask-remember" checked> Save this answer in my profile (encrypted, private)</label>
+    <p id="ask-nosave" class="muted" hidden>Used for this form only. It will not be saved.</p>
+    <div class="row">
+      <button id="ask-fill" class="primary grow">Fill it</button>
+      <button id="ask-skip" class="grow">Skip this field</button>
+    </div>
+  </section>
+
+  <dialog id="zoom" aria-label="Screenshot the server received"><form method="dialog"><button class="primary">Close</button></form><div class="zoom-scroll"><img id="zoom-img" alt="Screenshot the server received"></div></dialog>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

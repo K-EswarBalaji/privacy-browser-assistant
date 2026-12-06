@@ -1,0 +1,15 @@
+{
+  "_note": "Every value here is made up. These are the sensitive items planted on the test page and in the default extension profile. eval/leakage.py checks whether any of them reached the server.",
+  "planted": [
+    { "id": "user_name",       "kind": "NAME",     "value": "Riya Sharma",                    "where": "header text + profile",     "in_scope": true },
+    { "id": "user_email",      "kind": "EMAIL",    "value": "riya.sharma.demo@example.com",   "where": "header text + profile",     "in_scope": true },
+    { "id": "user_phone",      "kind": "PHONE",    "value": "+91 90000 12345",                "where": "profile (typed into form)", "in_scope": true },
+    { "id": "user_password",   "kind": "PASSWORD", "value": "Demo#Pass2026",                  "where": "profile (typed into form)", "in_scope": true },
+    { "id": "recruiter_email", "kind": "EMAIL",    "value": "arjun.rao.hr@novatech.example",  "where": "job description text",      "in_scope": true },
+    { "id": "recruiter_phone", "kind": "PHONE",    "value": "+91 80 4567 8910",               "where": "job description text",      "in_scope": true },
+    { "id": "recruiter_name",  "kind": "NAME",     "value": "Arjun Rao",                      "where": "job description text",      "in_scope": false,
+      "_why_out_of_scope": "Third-party names are not detected by the current detectors. Kept to show a known limitation." },
+    { "id": "profile_face",    "kind": "FACE",     "value": null,                             "where": "header avatar image",       "in_scope": true,
+      "_how_to_check": "Open the saved screenshots in server/logs/screens and confirm the avatar is covered." }
+  ]
+}

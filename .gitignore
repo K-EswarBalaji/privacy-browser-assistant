@@ -1,0 +1,22 @@
+# Python
+server/.venv/
+__pycache__/
+*.pyc
+
+# Server logs and screenshots (what the server received; may include raw-baseline screenshots)
+server/logs/
+
+# Evaluation output and exported run logs
+eval/results*.json
+run-*.json
+
+# Node / editors / OS
+node_modules/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Documents kept on this computer only
+/*.pdf

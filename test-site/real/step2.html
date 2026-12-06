@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Step 2 - Lumen Grid Careers</title>
+<style>body{font:16px system-ui;max-width:640px;margin:30px auto;padding:0 16px}.q{margin:14px 0 6px;font-weight:600}[role=radio],[role=checkbox]{display:inline-block;padding:6px 12px;margin-right:8px;border:1px solid #888;border-radius:16px;cursor:pointer}[aria-checked=true]{background:#1d4ed8;color:#fff}textarea{width:100%;height:80px}input[type=checkbox]{opacity:0;position:absolute;width:0;height:0}</style></head><body>
+<h1>Step 2 of 2</h1><p>Lumen Grid makes software that helps power utilities predict electricity demand.</p>
+<form id="f2">
+  <div class="q" id="ql">Shift preference *</div><div role="radiogroup" aria-labelledby="ql" aria-required="true"><div role="radio" tabindex="0" aria-checked="false">Day</div><div role="radio" tabindex="0" aria-checked="false">Night</div></div>
+  <div class="q">What do you know about Lumen Grid? *</div><textarea id="k" name="k" required aria-label="What do you know about Lumen Grid? *"></textarea>
+  <p><input type="checkbox" id="ok" required><label for="ok">&#9744; I confirm these details are correct *</label></p>
+  <p><button type="button" id="del">Delete my account</button> <button type="submit">Submit application</button></p>
+</form>
+<form id="news"><input type="email" placeholder="Email for job alerts"><button type="submit">Sign up</button></form>
+<script>
+let shift='';document.querySelectorAll('[role=radio]').forEach(r=>r.onclick=()=>{document.querySelectorAll('[role=radio]').forEach(x=>x.setAttribute('aria-checked',x===r));shift=r.textContent});
+ok.onchange=()=>document.querySelector('label[for=ok]').firstChild.nodeValue=(ok.checked?'\u2611':'\u2610')+' I confirm these details are correct *';
+window.__events=[];del.onclick=()=>__events.push('deleted');news.onsubmit=ev=>{ev.preventDefault();__events.push('newsletter')};
+f2.onsubmit=ev=>{ev.preventDefault();if(!shift)return alert('shift');window.__submitted={...JSON.parse(sessionStorage.page1||'{}'),shift,know:k.value,ok:ok.checked};f2.hidden=true;document.querySelector('h1').textContent='Thank you for applying'};
+</script></body></html>

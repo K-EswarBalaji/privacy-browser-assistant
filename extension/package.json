@@ -1,0 +1,8 @@
+{
+  "name": "privacy-browser-assistant-extension",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

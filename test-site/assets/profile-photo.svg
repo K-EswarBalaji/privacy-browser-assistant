@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Placeholder illustration. Replace with a stock or AI-generated face photo (profile-photo.jpg) to test the face detector. -->
+  <circle cx="50" cy="50" r="50" fill="#dbe7f5"/>
+  <path d="M18 96c4-20 18-30 32-30s28 10 32 30" fill="#3b6ea8"/>
+  <circle cx="50" cy="42" r="20" fill="#e8b48f"/>
+  <path d="M30 40c0-14 9-22 20-22s20 8 20 22c-4-8-12-11-20-11s-16 3-20 11z" fill="#2b1d16"/>
+  <circle cx="43" cy="43" r="2.2" fill="#2b1d16"/>
+  <circle cx="57" cy="43" r="2.2" fill="#2b1d16"/>
+  <path d="M43 51c4 3 10 3 14 0" stroke="#a5553a" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>

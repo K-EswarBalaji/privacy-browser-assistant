@@ -1,0 +1,7 @@
+# Normalise line endings in the repository.
+* text=auto
+# Windows batch files must keep CRLF, or cmd.exe can misread labels such as :error.
+*.bat text eol=crlf
+*.pdf binary
+*.png binary
+*.jpg binary

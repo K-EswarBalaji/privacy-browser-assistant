@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>RIYA SHARMA - Lumen Grid Careers</title>
+<style>body{font:16px system-ui;max-width:640px;margin:30px auto;padding:0 16px}label,.q{display:block;margin:14px 0 4px;font-weight:600}input[type=text],input[type=email],input[type=password],select{width:100%;padding:8px;box-sizing:border-box}.hide{position:absolute;opacity:0;width:1px;height:1px}.btn{display:inline-block;padding:8px 14px;border:1px solid #888;border-radius:6px;cursor:pointer}[role=radio]{display:inline-block;padding:6px 12px;margin-right:8px;border:1px solid #888;border-radius:16px;cursor:pointer}[role=radio][aria-checked=true]{background:#1d4ed8;color:#fff}ul{list-style:none;padding:0;margin:0;border:1px solid #888}li{padding:6px}</style></head><body>
+<h1>Data Analyst, Lumen Grid</h1>
+<p>Lumen Grid (a fictional company) makes software that helps power utilities predict electricity demand. Its separate open-source project, WattBook, is a notebook toolkit for students.</p>
+<p>Welcome back, riya sharma.</p>
+<!-- A normal form: "Continue" loads a new page, so every field is numbered from 1 again. -->
+<form action="step2.html" method="get" id="f1">
+  <label for="n">Full name *</label><input type="text" id="n" name="n" required>
+  <label for="e">Email *</label><input type="email" id="e" name="e" required>
+  <label for="p">Create a password *</label><input type="password" id="p" name="p" required>
+  <label for="c">Country *</label><select id="c" name="c" required><option value="">Select</option></select>
+  <label for="city">City *</label><input type="text" id="city" name="city" required role="combobox" aria-autocomplete="list" aria-controls="cl"><ul id="cl" role="listbox" hidden></ul>
+  <div class="q">Resume *</div><div><input type="file" class="hide" id="cv" name="cv" aria-label="Resume *" style="display:none" tabindex="-1" required><label class="btn" for="cv">Upload resume</label></div>
+  <p><button type="submit">Continue</button></p>
+</form>
+<script>
+const names=['Afghanistan','Albania','Algeria'];for(let i=0;i<90;i++)names.push('Country '+i);names.push('India');for(let i=90;i<190;i++)names.push('Country '+i);
+c.append(...names.map(x=>new Option(x,x)));
+const cities=['Hyderabad, Telangana','Hyderabad, Sindh','Pune, Maharashtra'];let picked='';
+city.addEventListener('input',()=>{picked='';const m=cities.filter(x=>x.toLowerCase().startsWith(city.value.toLowerCase()));cl.replaceChildren(...m.map(x=>{const li=document.createElement('li');li.setAttribute('role','option');li.textContent=x;li.onclick=()=>{picked=x;city.value=x;cl.hidden=true};return li}));setTimeout(()=>{cl.hidden=!m.length},200)});
+f1.addEventListener('submit',ev=>{const bad=!picked?'city not picked':!cv.files.length?'no resume':'';if(bad){ev.preventDefault();alert(bad);return}sessionStorage.page1=JSON.stringify({n:n.value,e:e.value,pw:!!p.value,c:c.value,city:picked,cv:cv.files[0].name})});
+</script></body></html>
